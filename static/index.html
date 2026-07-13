@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Планировщик встреч</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Планировщик встреч</h1>
+        <p class="subtitle">Добавляйте встречи и смотрите расписание команды</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel-form">
+        <h2>Новая встреча</h2>
+        <form id="meeting-form" class="form">
+          <label>
+            Название
+            <input type="text" id="title" placeholder="Например: Синк по проекту" maxlength="200">
+          </label>
+
+          <label>
+            Начало
+            <input type="datetime-local" id="starts-at" required>
+          </label>
+
+          <label>
+            Окончание
+            <input type="datetime-local" id="ends-at" required>
+          </label>
+
+          <fieldset class="participants-field">
+            <legend>Участники</legend>
+            <div id="participants-list" class="participants-list"></div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary">Создать встречу</button>
+          <p id="form-message" class="message" hidden></p>
+        </form>
+
+        <hr class="divider">
+
+        <h3>Добавить сотрудника</h3>
+        <form id="employee-form" class="form form-inline">
+          <input type="text" id="employee-name" placeholder="ФИО" required maxlength="100">
+          <button type="submit" class="btn btn-secondary">Добавить</button>
+        </form>
+        <p id="employee-message" class="message" hidden></p>
+      </section>
+
+      <section class="panel panel-schedule">
+        <div class="schedule-toolbar">
+          <div class="view-tabs">
+            <button type="button" class="tab active" data-view="day">День</button>
+            <button type="button" class="tab" data-view="week">Неделя</button>
+          </div>
+          <div class="date-nav">
+            <button type="button" id="prev-btn" class="btn-icon" aria-label="Назад">←</button>
+            <input type="date" id="anchor-date">
+            <button type="button" id="next-btn" class="btn-icon" aria-label="Вперёд">→</button>
+            <button type="button" id="today-btn" class="btn btn-secondary btn-sm">Сегодня</button>
+          </div>
+        </div>
+
+        <p id="range-label" class="range-label"></p>
+        <div id="meetings-container" class="meetings-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
